@@ -9,6 +9,7 @@ from .contracts import (
 )
 from .service import (
     FolioParityBenchService,
+    generate_acid_quarantine_pool,
     generate_synthetic_pool,
 )
 
@@ -19,5 +20,6 @@ __all__ = [
     "MemoryProbeReport",
     "ParityModeResult",
     "ParityVerificationReport",
+    "generate_acid_quarantine_pool",
     "generate_synthetic_pool",
 ]

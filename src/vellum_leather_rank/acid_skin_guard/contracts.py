@@ -13,6 +13,15 @@ class StaleShardVersionError(RuntimeError):
     """Raised when an incoming shard evaluation carries a stale ranker version."""
 
 
+# System-adjudicated quarantine policy: a red-rot depot is hard-stripped from
+# the recommendation listing, the feature-moment baseline, and gradient
+# updates.  The audit trail (``acid_holds``) is retained for conservation
+# review.  The former ``zero_score`` presentation kept quarantined lots on the
+# board with a 0.0 score, which misleads material selection once the pool
+# baseline is contaminated.
+QUARANTINE_POLICY_HARD_EXCLUDE = "hard_exclude"
+
+
 @dataclass(frozen=True)
 class AcidGuardConfig:
     """Conservation thresholds for red-rot detection and shard attenuation."""

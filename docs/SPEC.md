@@ -70,6 +70,12 @@ Request body:
 ```
 Responses:
 - `200 OK`: commit receipt, reduced summary, probability distribution, guard decisions, and updated ranker state.
+  The response additionally carries the system-adjudicated quarantine policy and exclusion ledger:
+  - `quarantine_policy`: `"hard_exclude"` — lots of a `quarantine` depot are removed from `summary.ranked_lot_ids`, `distribution.lot_ids`, the cohort moments, and the gradient update; they are not emitted as zero-score board rows.
+  - `quarantined_depot_ids`: canonically sorted depot ids under hard quarantine.
+  - `excluded_lot_ids` / `excluded_candidates`: the stripped red-rot lots with their depot, measurements, verdict, and reason.
+  - `cohort_active` / `cohort_stats`: counts and shift-anchored moments fitted strictly on the non-quarantined clean cohort (masked/causal-excluded rows remain excluded as before).
+  - `guard_decisions` and `acid_holds` still record every `quarantine`/`attenuate` verdict for audit; borderline `attenuate` depots (`attenuation_factor = 0.35`) remain on the board.
 - `400 Bad Request`: invalid schema, non-finite numbers, or missing required fields.
 - `409 Conflict`: stale `(expected_version, expected_generation)` conflict.
 

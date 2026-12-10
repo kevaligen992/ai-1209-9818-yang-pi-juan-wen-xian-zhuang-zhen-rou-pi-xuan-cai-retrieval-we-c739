@@ -70,6 +70,23 @@ def safe_logit_normalize(
     )
 
 
+def quarantined_depot_ids(
+    decisions: Mapping[str, ShardGuardDecision],
+) -> tuple[str, ...]:
+    """Return canonically sorted depots under hard red-rot quarantine.
+
+    A depot is excluded from ranking and feature baselines when its verdict is
+    ``quarantine`` (equivalently its attenuation factor is exactly ``0.0``).
+    """
+    return tuple(
+        sorted(
+            depot_id
+            for depot_id, decision in decisions.items()
+            if decision.status == "quarantine" or decision.attenuation_factor <= 0.0
+        )
+    )
+
+
 class AcidSkinGuardService:
     """Evaluates archival depot shards for red-rot acidity and enforces version fencing."""
 

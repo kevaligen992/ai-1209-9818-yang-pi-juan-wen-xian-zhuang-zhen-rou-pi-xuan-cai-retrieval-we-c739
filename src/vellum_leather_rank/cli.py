@@ -87,9 +87,15 @@ def run_cli(argv: Sequence[str] | None = None) -> tuple[int, dict[str, object]]:
         pipeline = VellumLeatherRankPipeline(":memory:")
         try:
             payload = pipeline.run_fault_replay()
-            all_ok = bool(payload["parity"]["all_modes_match"]) and all(
-                payload["fault_checks"][k]
-                for k in ("stale_ranker_blocked", "stale_guard_blocked", "stale_commit_blocked")
+            acid_consistency = payload.get("acid_consistency", {})
+            all_ok = (
+                bool(payload["parity"]["all_modes_match"])
+                and bool(payload["acid_parity"]["all_modes_match"])
+                and bool(acid_consistency.get("consistent"))
+                and all(
+                    payload["fault_checks"][k]
+                    for k in ("stale_ranker_blocked", "stale_guard_blocked", "stale_commit_blocked")
+                )
             )
             return (0 if all_ok else 1, payload)
         finally:

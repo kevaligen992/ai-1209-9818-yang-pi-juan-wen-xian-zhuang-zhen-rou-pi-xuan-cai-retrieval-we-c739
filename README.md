@@ -30,9 +30,9 @@ The package enforces a strict directed acyclic dependency graph across seven phy
 2. `tannage_feat_norm`: Anchor-shifted high-precision centered feature moments for pH, collagen shrinkage temperature, thickness, and humidity compatibility with zero-variance/empty-cohort guards and bounded extreme-mismatch confidence scaling.
 3. `archive_shard_sum`: `fractions.Fraction`-backed fixed-scale quantized shard reducer guaranteeing bit-exact associativity, commutativity, canonical reranking order, and exact late-depot shard retraction.
 4. `binding_rank_acc`: Quantized micro-batch learning-to-rank gradient accumulator with L2 norm clipping, exponential epoch learning-rate decay, and `(ranker_version, generation)` fencing.
-5. `acid_skin_guard`: Red-rot acidity and shrinkage-temperature outlier shard attenuation/quarantine arbiter, stale version rejection, and peak-shifted log-domain ranking probability normalization.
+5. `acid_skin_guard`: Red-rot acidity and shrinkage-temperature outlier shard attenuation/quarantine arbiter, stale version rejection, and peak-shifted log-domain ranking probability normalization. Quarantined red-rot depots are hard-stripped from **both** the recommendation board and the good-hide feature-moment baseline (audit rows in `acid_holds` are retained), and per-depot attenuation is applied independently of shard scheduling so drift-depot order stays invariant.
 6. `curate_ckpt_store`: SQLite WAL checkpoint ledger (`curate_versions`, `folio_commits`, `acid_holds`) using `BEGIN IMMEDIATE` optimistic concurrency, idempotent `batch_key` deduplication, late-depot retraction, and generation-bumping rollback.
-7. `folio_parity_bench`: Six-mode parity verifier (`full`, `single`, `micro`, `shuffled`, `multi_depot`, `padded`) and `tracemalloc` linear-memory baseline probe.
+7. `folio_parity_bench`: Six-mode parity verifier (`full`, `single`, `micro`, `shuffled`, `multi_depot`, `padded`) for the numerical and acid-guarded pipelines (`verify_parity` / `verify_acid_parity`) and `tracemalloc` linear-memory baseline probe.
 
 Top-level orchestration lives in `pipeline.py`, HTTP routing in `http_api.py`, and command dispatch in `cli.py`.
 

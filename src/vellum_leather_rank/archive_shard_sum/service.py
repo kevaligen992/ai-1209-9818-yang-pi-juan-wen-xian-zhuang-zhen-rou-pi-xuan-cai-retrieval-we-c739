@@ -108,13 +108,31 @@ class ArchiveShardSumService:
         weights: Sequence[float] = DEFAULT_WEIGHTS,
         bias: float = 0.0,
         shard_attenuation: float = 1.0,
+        attenuation_by_depot: Mapping[str, float] | None = None,
     ) -> ShardPartial:
-        """Reduce a slice or depot shard into an exact rational partial accumulator."""
+        """Reduce a slice or depot shard into an exact rational partial accumulator.
+
+        ``shard_attenuation`` applies one factor to every feature in the slice
+        (the canonical depot-shard path).  ``attenuation_by_depot`` instead
+        resolves the factor from each feature's own ``depot_id``; this keeps
+        acid-drift attenuation identical when a scheduling partition mixes
+        several depots inside one micro-slice, so every schedule converges to
+        the same canonical fingerprint and ordering.
+        """
         if not shard_id.strip():
             raise ArchiveShardSumError("shard_id must be non-empty")
         if shard_attenuation < 0.0 or not math.isfinite(shard_attenuation):
             raise ArchiveShardSumError("shard_attenuation must be finite and non-negative")
-        atten_q = quantize_fraction(shard_attenuation, self._scale)
+        depot_att_q: Mapping[str, Fraction] | None = None
+        if attenuation_by_depot is not None:
+            depot_att_q = {}
+            for dep, factor in attenuation_by_depot.items():
+                if factor < 0.0 or not math.isfinite(factor):
+                    raise ArchiveShardSumError(
+                        f"attenuation for depot {dep!r} must be finite and non-negative"
+                    )
+                depot_att_q[dep] = quantize_fraction(float(factor), self._scale)
+        scalar_att_q = quantize_fraction(shard_attenuation, self._scale)
         feat_acc = ZERO_VEC
         score_acc = aff_acc = conf_acc = Fraction(0, 1)
         scored_items: list[QuantizedCandidateScore] = []
@@ -123,6 +141,10 @@ class ArchiveShardSumService:
         for feat in features:
             if not feat.active:
                 continue
+            if depot_att_q is not None:
+                atten_q = depot_att_q.get(feat.depot_id, Fraction(1, 1))
+            else:
+                atten_q = scalar_att_q
             scored = self.score_feature(feat, weights=weights, bias=bias)
             if atten_q != Fraction(1, 1):
                 scored = QuantizedCandidateScore(
