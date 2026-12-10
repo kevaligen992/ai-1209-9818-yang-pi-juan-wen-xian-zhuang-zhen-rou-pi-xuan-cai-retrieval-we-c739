@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vellum-leather-rank"
+version = "0.1.0"
+description = "Archival vellum codex binding leather selection ranking with shard-invariant micro-grouping"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+vellum-leather-rank = "vellum_leather_rank.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

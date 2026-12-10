@@ -1,0 +1,83 @@
+{
+  "query_id": "codex-folio-1519-b",
+  "manuscript_era": "16c-italian-humanist",
+  "window_cutoff_ts": 1735689600,
+  "target_profile": {
+    "ph": 5.3,
+    "shrinkage_c": 75.0,
+    "thickness_mm": 1.05,
+    "humidity_compat": 0.84
+  },
+  "candidates": [
+    {
+      "lot_id": "LEVANT-GOAT-101",
+      "depot_id": "depot-florence",
+      "tannage": "sumac-morocco-goat",
+      "ph": 5.32,
+      "shrinkage_c": 75.4,
+      "thickness_mm": 1.06,
+      "humidity_compat": 0.85,
+      "relevance_label": 0.95,
+      "acquisition_ts": 1735050000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "WHITE-ALUM-102",
+      "depot_id": "depot-florence",
+      "tannage": "alum-tawed-pigskin",
+      "ph": 5.50,
+      "shrinkage_c": 73.1,
+      "thickness_mm": 1.12,
+      "humidity_compat": 0.87,
+      "relevance_label": 0.88,
+      "acquisition_ts": 1735150000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "REDROT-ACID-103",
+      "depot_id": "depot-outlier-vault",
+      "tannage": "sulfuric-aged-sheep",
+      "ph": 2.35,
+      "shrinkage_c": 52.0,
+      "thickness_mm": 0.72,
+      "humidity_compat": 0.25,
+      "relevance_label": 0.10,
+      "acquisition_ts": 1735250000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "CHESTNUT-CALF-104",
+      "depot_id": "depot-milan",
+      "tannage": "chestnut-vegetable-calf",
+      "ph": 5.12,
+      "shrinkage_c": 77.2,
+      "thickness_mm": 1.08,
+      "humidity_compat": 0.82,
+      "relevance_label": 0.84,
+      "acquisition_ts": 1735350000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "OUTSTOCK-CALF-105",
+      "depot_id": "depot-milan",
+      "tannage": "mimosa-calf",
+      "ph": 5.29,
+      "shrinkage_c": 75.1,
+      "thickness_mm": 1.04,
+      "humidity_compat": 0.85,
+      "relevance_label": 0.90,
+      "acquisition_ts": 1735360000,
+      "in_stock": false,
+      "conservation_hold": false,
+      "is_padding": false
+    }
+  ]
+}

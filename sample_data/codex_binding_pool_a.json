@@ -1,0 +1,97 @@
+{
+  "query_id": "codex-folio-1482-a",
+  "manuscript_era": "15c-central-europe",
+  "window_cutoff_ts": 1735689600,
+  "target_profile": {
+    "ph": 5.4,
+    "shrinkage_c": 74.0,
+    "thickness_mm": 1.15,
+    "humidity_compat": 0.86
+  },
+  "candidates": [
+    {
+      "lot_id": "ALUM-CALF-001",
+      "depot_id": "depot-basel",
+      "tannage": "alum-tawed-calf",
+      "ph": 5.45,
+      "shrinkage_c": 74.2,
+      "thickness_mm": 1.14,
+      "humidity_compat": 0.88,
+      "relevance_label": 0.94,
+      "acquisition_ts": 1735100000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "SUMAC-GOAT-002",
+      "depot_id": "depot-basel",
+      "tannage": "sumac-vegetable-goat",
+      "ph": 5.20,
+      "shrinkage_c": 76.5,
+      "thickness_mm": 1.18,
+      "humidity_compat": 0.84,
+      "relevance_label": 0.87,
+      "acquisition_ts": 1735200000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "OAK-BARK-003",
+      "depot_id": "depot-vienna",
+      "tannage": "oak-bark-calf",
+      "ph": 5.05,
+      "shrinkage_c": 78.1,
+      "thickness_mm": 1.24,
+      "humidity_compat": 0.81,
+      "relevance_label": 0.79,
+      "acquisition_ts": 1735300000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "CHAMOIS-SHEEP-004",
+      "depot_id": "depot-vienna",
+      "tannage": "oil-tanned-sheep",
+      "ph": 5.65,
+      "shrinkage_c": 71.0,
+      "thickness_mm": 1.09,
+      "humidity_compat": 0.89,
+      "relevance_label": 0.83,
+      "acquisition_ts": 1735400000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "FUTURE-ACQ-005",
+      "depot_id": "depot-vienna",
+      "tannage": "mimosa-goat",
+      "ph": 5.38,
+      "shrinkage_c": 75.0,
+      "thickness_mm": 1.16,
+      "humidity_compat": 0.87,
+      "relevance_label": 0.92,
+      "acquisition_ts": 1736000000,
+      "in_stock": true,
+      "conservation_hold": false,
+      "is_padding": false
+    },
+    {
+      "lot_id": "PAD_SENTINEL_006",
+      "depot_id": "depot-basel",
+      "tannage": "placeholder",
+      "ph": 0.0,
+      "shrinkage_c": 0.0,
+      "thickness_mm": 0.0,
+      "humidity_compat": 0.0,
+      "relevance_label": 0.0,
+      "acquisition_ts": 1735000000,
+      "in_stock": false,
+      "conservation_hold": true,
+      "is_padding": true
+    }
+  ]
+}
